@@ -1,0 +1,842 @@
+<!doctype html>
+<html lang="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#07131c">
+<meta name="color-scheme" content="dark">
+<meta name="format-detection" content="telephone=yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preload" href="sir-brosjyre.png" as="image" fetchpriority="high">
+<meta name="description" content="Mobil bilrens og møbelrens i Kongsberg og nærområdet. Send bilder og få rask vurdering og pristilbud.">
+<meta name="robots" content="index,follow">
+<meta property="og:title" content="SIR Rens & Pleie">
+<meta property="og:description" content="Mobil bilrens og møbelrens i Kongsberg og nærområdet.">
+<meta property="og:image" content="sir-brosjyre.png">
+<title>SIR Rens & Pleie | Premium bil- og møbelrens</title>
+<style>
+:root{
+  --bg:#061018;--bg2:#081824;--panel:#0c2230;--panel2:#0a1b27;
+  --line:rgba(255,255,255,.10);--text:#f5fbff;--muted:#aabdc8;
+  --gold:#e8b95e;--gold2:#ffd88b;--aqua:#4ed5d0;--blue:#4b9dff;
+  --danger:#ff7f7f;--ok:#56d8a6;--shadow:0 30px 100px rgba(0,0,0,.42);
+  --radius:26px;--max:1180px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+  background:
+    radial-gradient(circle at 86% 3%,rgba(75,157,255,.12),transparent 28%),
+    radial-gradient(circle at 12% 28%,rgba(78,213,208,.08),transparent 28%),
+    linear-gradient(180deg,var(--bg),#040b11 80%);
+}
+body::before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opacity:.22;
+  background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);
+  background-size:38px 38px;
+  mask-image:linear-gradient(to bottom,black,transparent 72%);
+}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit}
+.wrap{max-width:var(--max);margin:auto;padding:0 20px}
+.hidden{display:none!important}
+.eyebrow{margin:0 0 10px;color:var(--gold2);font-size:12px;font-weight:900;letter-spacing:.16em;text-transform:uppercase}
+h1,h2,h3{letter-spacing:-.035em}
+h1{font-size:clamp(46px,7vw,86px);line-height:.94;margin:0}
+h2{font-size:clamp(34px,5vw,58px);line-height:1;margin:0 0 16px}
+h3{font-size:23px;margin:0 0 10px}
+p{line-height:1.65}
+.muted{color:var(--muted)}
+header{
+  position:sticky;top:0;z-index:50;border-bottom:1px solid var(--line);
+  background:rgba(6,16,24,.84);backdrop-filter:blur(18px);
+}
+.navbar{min-height:78px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+.mini-brand{display:flex;align-items:center;gap:11px;font-weight:900;letter-spacing:.02em}
+.mini-mark{
+  width:38px;height:38px;border-radius:13px;display:grid;place-items:center;color:#061018;font-weight:1000;
+  background:linear-gradient(135deg,var(--gold2),var(--gold));box-shadow:0 8px 24px rgba(232,185,94,.22)
+}
+nav{display:flex;gap:22px;align-items:center;color:var(--muted);font-size:14px}
+nav a:hover{color:var(--text)}
+.nav-actions{display:flex;align-items:center;gap:10px}
+.lang-switch{display:flex;border:1px solid var(--line);border-radius:999px;padding:4px;background:rgba(255,255,255,.03)}
+.lang-switch button{border:0;background:transparent;color:var(--muted);font-weight:900;padding:7px 10px;border-radius:999px;cursor:pointer}
+.lang-switch button.active{background:var(--gold);color:#091019}
+.btn{
+  min-height:50px;border:1px solid transparent;border-radius:15px;padding:0 19px;display:inline-flex;align-items:center;
+  justify-content:center;gap:9px;font-weight:900;cursor:pointer;transition:.22s transform,.22s box-shadow,.22s border-color;
+}
+.btn:hover{transform:translateY(-2px)}
+.btn-primary{color:#071018;background:linear-gradient(135deg,var(--gold2),var(--gold));box-shadow:0 14px 34px rgba(232,185,94,.20)}
+.btn-dark{background:rgba(255,255,255,.04);border-color:var(--line);color:var(--text)}
+.btn-aqua{color:#051116;background:linear-gradient(135deg,var(--aqua),#77e5d9)}
+.btn-danger{color:var(--danger);background:rgba(255,127,127,.08);border-color:rgba(255,127,127,.25)}
+.btn.wide{width:100%}
+.hero{padding:34px 0 84px}
+.brochure-shell{position:relative}
+.brochure{
+  display:block;width:100%;height:auto;border-radius:30px;border:1px solid rgba(255,216,139,.26);
+  box-shadow:0 35px 120px rgba(0,0,0,.55);background:#07131c;
+}
+.brochure-shell::after{
+  content:"";position:absolute;inset:auto 6% -18px 6%;height:38px;background:rgba(232,185,94,.15);filter:blur(28px);z-index:-1
+}
+.hero-cta{
+  display:grid;grid-template-columns:1.25fr .75fr;gap:18px;margin-top:24px;align-items:stretch
+}
+.hero-cta-main,.hero-proof{
+  border:1px solid var(--line);border-radius:22px;background:linear-gradient(145deg,rgba(12,34,48,.94),rgba(7,23,33,.94));padding:22px
+}
+.hero-cta-main{display:flex;align-items:center;justify-content:space-between;gap:20px}
+.hero-cta-main p{margin:4px 0 0;color:var(--muted)}
+.hero-proof{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.proof-item{padding:8px;text-align:center}
+.proof-item strong{display:block;font-size:21px;color:var(--gold2)}
+.proof-item span{display:block;margin-top:4px;color:var(--muted);font-size:12px}
+.section{padding:88px 0}
+.section-head{max-width:760px;margin-bottom:32px}
+.section-head p{color:var(--muted);font-size:18px}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.card{
+  border:1px solid var(--line);border-radius:var(--radius);padding:24px;
+  background:linear-gradient(145deg,rgba(12,34,48,.94),rgba(8,25,36,.94));box-shadow:0 18px 55px rgba(0,0,0,.20)
+}
+.service-card{position:relative;overflow:hidden;min-height:260px;display:flex;flex-direction:column}
+.service-card::before{
+  content:"";position:absolute;width:150px;height:150px;border-radius:50%;right:-55px;top:-55px;
+  background:radial-gradient(circle,rgba(78,213,208,.16),transparent 67%);
+}
+.icon{
+  width:52px;height:52px;border-radius:17px;display:grid;place-items:center;font-size:26px;margin-bottom:24px;
+  color:var(--gold2);background:rgba(232,185,94,.08);border:1px solid rgba(232,185,94,.25)
+}
+.service-card p{margin:0;color:var(--muted)}
+.service-card .tag{margin-top:auto;color:var(--aqua);font-weight:900;font-size:13px}
+.value-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.value-panel{padding:30px;border:1px solid var(--line);border-radius:var(--radius);background:rgba(12,34,48,.75)}
+.value-list{display:grid;gap:14px;margin-top:22px}
+.value-row{display:grid;grid-template-columns:42px 1fr;gap:14px;align-items:start}
+.value-row b{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;background:rgba(78,213,208,.09);color:var(--aqua)}
+.value-row p{margin:4px 0 0;color:var(--muted)}
+.process{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.step{border:1px solid var(--line);border-radius:22px;padding:22px;background:rgba(9,28,40,.78)}
+.step-no{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;background:var(--gold);color:#071018;font-weight:1000;margin-bottom:18px}
+.quote{display:grid;grid-template-columns:.82fr 1.18fr;gap:22px;align-items:start}
+.quote-copy{position:sticky;top:110px}
+.quote-box{border:1px solid var(--line);border-radius:30px;padding:28px;background:linear-gradient(145deg,rgba(12,34,48,.98),rgba(8,25,36,.98));box-shadow:var(--shadow)}
+.progress{height:8px;background:rgba(255,255,255,.06);border-radius:999px;overflow:hidden;margin-bottom:22px}
+.progress>span{display:block;height:100%;width:25%;background:linear-gradient(90deg,var(--gold),var(--aqua));transition:.25s}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+label{display:grid;gap:8px;margin-bottom:15px;font-size:14px;font-weight:900}
+input,select,textarea{
+  width:100%;padding:14px 15px;border:1px solid var(--line);border-radius:14px;background:#081824;color:var(--text);outline:none
+}
+input:focus,select:focus,textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(232,185,94,.10)}
+textarea{resize:vertical}
+.upload-box{
+  border:1px dashed rgba(255,216,139,.42);border-radius:18px;padding:20px;background:rgba(232,185,94,.04);text-align:center
+}
+.preview-list{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:12px}
+.preview{position:relative;aspect-ratio:1;border-radius:13px;overflow:hidden;border:1px solid var(--line);background:#07131c}
+.preview img,.preview video{width:100%;height:100%;object-fit:cover}
+.preview button{position:absolute;right:5px;top:5px;width:28px;height:28px;border-radius:50%;border:0;background:rgba(0,0,0,.72);color:white;cursor:pointer}
+.channel-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.channel{min-height:100px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;border:1px solid var(--line);border-radius:18px;background:rgba(255,255,255,.03);cursor:pointer;color:var(--text)}
+.channel:hover{border-color:var(--gold)}
+.channel strong{font-size:18px}
+.notice{padding:14px 16px;border-left:3px solid var(--gold);border-radius:0 14px 14px 0;background:rgba(232,185,94,.07);color:var(--muted)}
+.faq{display:grid;gap:12px}
+details{border:1px solid var(--line);border-radius:18px;background:rgba(10,29,41,.78);padding:19px}
+summary{cursor:pointer;font-weight:900}
+details p{color:var(--muted)}
+.contact{display:grid;grid-template-columns:1.2fr .8fr;gap:18px}
+.contact-panel{padding:30px;border:1px solid var(--line);border-radius:28px;background:linear-gradient(145deg,rgba(12,34,48,.95),rgba(8,25,36,.95))}
+.contact-links{display:grid;gap:12px;margin-top:22px}
+.contact-link{display:flex;align-items:center;justify-content:space-between;padding:16px 18px;border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.03)}
+.google-review{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;background:radial-gradient(circle at 80% 15%,rgba(232,185,94,.14),transparent 36%),rgba(10,29,41,.88)}
+footer{padding:30px 0 100px;border-top:1px solid var(--line);color:var(--muted)}
+.mobile-bar{display:none}
+.modal{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:20px;background:rgba(2,8,12,.78);backdrop-filter:blur(10px)}
+.modal-card{position:relative;width:min(100%,520px);padding:28px;border:1px solid var(--line);border-radius:28px;background:linear-gradient(145deg,#0d2635,#071923);box-shadow:var(--shadow)}
+.modal-close{position:absolute;right:14px;top:14px;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.04);color:white;font-size:23px;cursor:pointer}
+#adminView{display:none;min-height:100vh;padding:34px 0}
+.admin-top{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:22px}
+.orders{display:grid;gap:14px}.order{border:1px solid var(--line);border-radius:20px;padding:20px;background:rgba(12,34,48,.94)}
+.order-head{display:flex;justify-content:space-between;gap:12px}.pill{padding:7px 10px;border-radius:999px;background:rgba(232,185,94,.10);color:var(--gold2);font-size:12px;font-weight:900}
+.pill.done{color:var(--ok);background:rgba(86,216,166,.09)}
+.order-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+@media(max-width:980px){
+  nav{display:none}.cards{grid-template-columns:1fr 1fr}.process{grid-template-columns:1fr 1fr}
+  .hero-cta{grid-template-columns:1fr}.quote,.contact,.value-grid{grid-template-columns:1fr}.quote-copy{position:static}
+}
+@media(max-width:650px){
+  .wrap{padding:0 15px}.navbar{min-height:70px}.mini-brand span{display:none}.nav-actions>.btn{display:none}
+  .hero{padding:18px 0 54px}.brochure{border-radius:18px}.hero-cta-main{display:block}.hero-cta-main .btn{width:100%;margin-top:14px}
+  .hero-proof{grid-template-columns:repeat(3,1fr);padding:16px}.proof-item strong{font-size:17px}
+  .section{padding:62px 0}.cards,.process,.form-grid,.channel-grid{grid-template-columns:1fr}
+  .preview-list{grid-template-columns:repeat(3,1fr)}.quote-box{padding:20px}.contact-panel{padding:22px}
+  .mobile-bar{display:grid;grid-template-columns:1fr 1fr;gap:10px;position:fixed;left:12px;right:12px;bottom:12px;z-index:70;padding:10px;border:1px solid var(--line);border-radius:20px;background:rgba(6,16,24,.92);backdrop-filter:blur(16px);box-shadow:0 16px 50px rgba(0,0,0,.45)}
+}
+
+.trust-strip{padding:0 0 18px}
+.trust-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.trust-grid>div{display:flex;align-items:center;gap:10px;padding:14px 16px;border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.025)}
+.trust-grid span{display:grid;place-items:center;flex:0 0 28px;height:28px;border-radius:9px;background:rgba(86,216,166,.1);color:var(--ok);font-weight:1000}
+.trust-grid strong{font-size:13px}
+.form-meta{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:12px}
+.form-meta span{font-size:12px;color:var(--muted);padding:7px 10px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.025)}
+.focus-ring:focus-visible,.btn:focus-visible,a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid rgba(255,216,139,.75);outline-offset:3px}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}.btn{transition:none}}
+@media(max-width:900px){.trust-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.trust-grid{grid-template-columns:1fr}}
+
+
+.conditional-card{margin:18px 0;padding:20px;border:1px solid var(--line);border-radius:20px;background:rgba(255,255,255,.025)}
+.cleaning-options{margin:8px 0 0;padding:16px;border:1px solid var(--line);border-radius:16px;display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.cleaning-options legend{padding:0 8px;color:var(--gold2);font-weight:900}
+.cleaning-options label{display:flex;align-items:center;gap:9px;margin:0;padding:10px;border-radius:12px;background:rgba(255,255,255,.025);font-weight:600;cursor:pointer}
+.cleaning-options input{width:auto;accent-color:var(--gold)}
+@media(max-width:650px){.cleaning-options{grid-template-columns:1fr}}
+
+
+.service-select{cursor:pointer;transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease}
+.service-select:hover,.service-select:focus-visible{transform:translateY(-6px);border-color:rgba(255,216,139,.55);box-shadow:0 24px 70px rgba(0,0,0,.34),0 0 0 1px rgba(255,216,139,.18)}
+.service-select::after{content:"Åpne bestilling →";display:block;margin-top:14px;color:var(--gold2);font-weight:900;font-size:13px}
+html[lang="en"] .service-select::after{content:"Open booking →"}
+html[lang="ru"] .service-select::after{content:"Открыть заказ →"}
+.service-select.selected{border-color:var(--gold);box-shadow:0 0 0 2px rgba(232,185,94,.18),0 24px 70px rgba(0,0,0,.34)}
+
+
+.sending{opacity:.7;pointer-events:none}
+
+
+
+
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": ["LocalBusiness", "CleaningService"], "name": "SIR Rens & Pleie", "description": "Mobil bilrens og møbelrens i Kongsberg og nærområdet.", "telephone": "+47 939 53 581", "email": "sirrenspleie@gmail.com", "areaServed": {"@type": "City", "name": "Kongsberg"}, "url": "https://mukomeltfg.github.io/SIR-Rens-og-Pleie1/", "image": "https://mukomeltfg.github.io/SIR-Rens-og-Pleie1/sir-brosjyre.png", "sameAs": [], "priceRange": "$$"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Kan alle flekker fjernes?", "acceptedAnswer": {"@type": "Answer", "text": "Ikke alltid. Gamle flekker, misfarging og materialskader kan være permanente."}}, {"@type": "Question", "name": "Hvor lang tid tar arbeidet?", "acceptedAnswer": {"@type": "Answer", "text": "Det avhenger av størrelse, materiale og smussgrad. Tid avtales etter vurdering."}}, {"@type": "Question", "name": "Blir alt tørt med en gang?", "acceptedAnswer": {"@type": "Answer", "text": "Nei. Tørketiden varierer etter materiale, temperatur og ventilasjon."}}]}</script>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+window.SIR_DB={
+  url:"https://kijyempdzcdofzphfodi.supabase.co",
+  key:"sb_publishable_XqPkDf6JQEgoeu_pzaZImg_j1-s0MVh"
+};
+</script>
+</head>
+<body>
+<header id="siteHeader">
+  <div class="wrap navbar">
+    <a class="mini-brand" href="#top"><span class="mini-mark">S</span><span>SIR Rens & Pleie</span></a>
+    <nav>
+      <a href="#services" data-no="Tjenester" data-en="Services" data-ru="Услуги">Tjenester</a>
+      <a href="#why" data-no="Hvorfor oss" data-en="Why us" data-ru="Почему мы">Hvorfor oss</a>
+      <a href="#quote" data-no="Bestill" data-en="Book" data-ru="Заказ">Bestill</a>
+      <a href="#faq">FAQ</a>
+      <a href="#contact" data-no="Kontakt" data-en="Contact" data-ru="Контакты">Kontakt</a>
+    </nav>
+    <div class="nav-actions">
+      
+      <div class="lang-switch"><button class="active" data-lang="no">NO</button><button data-lang="en">EN</button><button data-lang="ru">RU</button></div>
+      <a href="#quote" class="btn btn-primary" data-no="Få pristilbud" data-en="Get a quote" data-ru="Получить цену">Få pristilbud</a>
+    </div>
+  </div>
+</header>
+
+<main id="siteView">
+<section id="top" class="hero">
+  <div class="wrap">
+    <div class="brochure-shell">
+      <img class="brochure" src="sir-brosjyre.png" loading="eager" decoding="async" fetchpriority="high" alt="SIR Rens & Pleie – mobil bilrens og møbelrens">
+    </div>
+    <div class="hero-cta">
+      <div class="hero-cta-main">
+        <div>
+          <p class="eyebrow" data-no="Rask vurdering" data-en="Quick assessment" data-ru="Быстрая оценка">Rask vurdering</p>
+          <h3 data-no="Send bilder og få et tydelig pristilbud" data-en="Send photos and get a clear quote" data-ru="Отправьте фото и получите понятную цену">Send bilder og få et tydelig pristilbud</h3>
+          <p data-no="Kort skjema. Ingen forpliktelser." data-en="Short form. No obligation." data-ru="Короткая форма. Без обязательств.">Kort skjema. Ingen forpliktelser.</p>
+        </div>
+        <a href="#quote" class="btn btn-primary" data-no="Start vurdering" data-en="Start assessment" data-ru="Начать оценку">Start vurdering</a>
+      </div>
+      <div class="hero-proof">
+        <div class="proof-item"><strong>4</strong><span data-no="enkle steg" data-en="simple steps" data-ru="простых шага">enkle steg</span></div>
+        <div class="proof-item"><strong>NO/RU</strong><span data-no="språk" data-en="languages" data-ru="языки">språk</span></div>
+        <div class="proof-item"><strong>3</strong><span data-no="sendemåter" data-en="sending options" data-ru="способа отправки">sendemåter</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="trust-strip" aria-label="Tillit og trygghet">
+  <div class="wrap trust-grid">
+    <div><span>✓</span><strong data-no="Tydelig pris før start" data-en="Clear price before we start" data-ru="Цена понятна до начала">Tydelig pris før start</strong></div>
+    <div><span>✓</span><strong data-no="Skånsom materialvurdering" data-en="Careful material assessment" data-ru="Бережная оценка материала">Skånsom materialvurdering</strong></div>
+    <div><span>✓</span><strong data-no="Ingen skjulte avtaler" data-en="No hidden terms" data-ru="Без скрытых условий">Ingen skjulte avtaler</strong></div>
+    <div><span>✓</span><strong data-no="Lokal service i Kongsberg" data-en="Local service in Kongsberg" data-ru="Местный сервис в Конгсберге">Lokal service i Kongsberg</strong></div>
+  </div>
+</section>
+
+<section id="services" class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow" data-no="Tjenester" data-en="Services" data-ru="Услуги">Tjenester</p>
+      <h2 data-no="Alt som trenger en ny start" data-en="Everything that deserves a fresh start" data-ru="Всё, чему нужна новая свежесть">Alt som trenger en ny start</h2>
+      <p data-no="Vi vurderer materiale, smussgrad og risiko før vi starter." data-en="We assess the material, level of dirt and possible risks before we start." data-ru="Перед началом мы оцениваем материал, степень загрязнения и риски.">Vi vurderer materiale, smussgrad og risiko før vi starter.</p>
+    </div>
+    <div class="cards">
+      <article class="card service-card service-select" role="button" tabindex="0" data-service="Bilinteriør" aria-label="Velg bilinteriør og åpne bestillingsskjema"><div class="icon">🚘</div><h3>Bilinteriør</h3><p data-no="Seter, gulv, tepper, bagasjerom og tekstilflater." data-en="Seats, floors, carpets, luggage compartment and textile surfaces." data-ru="Сиденья, пол, ковры, багажник и текстиль.">Seter, gulv, tepper, bagasjerom og tekstilflater.</p><span class="tag" data-no="Grundig innvendig rens" data-en="Thorough interior cleaning" data-ru="Глубокая чистка салона">Grundig innvendig rens</span></article>
+      <article class="card service-card service-select" role="button" tabindex="0" data-service="Sofa" aria-label="Velg sofa og åpne bestillingsskjema"><div class="icon">🛋️</div><h3>Sofa og stol</h3><p data-no="Skånsom tekstilrens hjemme hos kunden." data-en="Gentle textile cleaning at the customer’s location." data-ru="Бережная химчистка мебели у клиента.">Skånsom tekstilrens hjemme hos kunden.</p><span class="tag" data-no="Tilpasset materialet" data-en="Adapted to the material" data-ru="Подбор под материал">Tilpasset materialet</span></article>
+      <article class="card service-card service-select" role="button" tabindex="0" data-service="Madrass" aria-label="Velg madrass og åpne bestillingsskjema"><div class="icon">🛏️</div><h3>Madrass</h3><p data-no="Overflaterens, flekker og lukt der materialet tåler det." data-en="Surface cleaning, stains and odours where the material allows it." data-ru="Чистка поверхности, пятен и запахов.">Overflaterens, flekker og lukt der materialet tåler det.</p><span class="tag" data-no="Friskere sovemiljø" data-en="A fresher sleeping environment" data-ru="Более свежая спальня">Friskere sovemiljø</span></article>
+      <article class="card service-card service-select" role="button" tabindex="0" data-service="Bilinteriør" data-cleaning="Dyrehår,Luktbehandling" aria-label="Velg dyrehår og lukt og åpne bestillingsskjema"><div class="icon">🐾</div><h3 data-no="Dyrehår og lukt" data-en="Pet hair and odours" data-ru="Шерсть и запахи">Dyrehår og lukt</h3><p data-no="Målrettet behandling av vanskelige områder." data-en="Targeted treatment of difficult areas." data-ru="Целевая обработка сложных участков.">Målrettet behandling av vanskelige områder.</p><span class="tag" data-no="Ekstra innsats ved behov" data-en="Extra attention when needed" data-ru="Дополнительная обработка">Ekstra innsats ved behov</span></article>
+    </div>
+  </div>
+</section>
+
+<section id="why" class="section">
+  <div class="wrap value-grid">
+    <div class="value-panel">
+      <p class="eyebrow" data-no="Hvorfor SIR" data-en="Why SIR" data-ru="Почему SIR">Hvorfor SIR</p>
+      <h2 data-no="Profesjonelt uten unødvendig styr" data-en="Professional without unnecessary hassle" data-ru="Профессионально и без лишней сложности">Profesjonelt uten unødvendig styr</h2>
+      <p class="muted" data-no="Du får tydelig kommunikasjon, realistiske forventninger og en løsning tilpasset objektet." data-en="You get clear communication, realistic expectations and a solution adapted to the item." data-ru="Понятная связь, реалистичные ожидания и решение под конкретный объект.">Du får tydelig kommunikasjon, realistiske forventninger og en løsning tilpasset objektet.</p>
+    </div>
+    <div class="value-panel">
+      <div class="value-list">
+        <div class="value-row"><b>✓</b><div><strong data-no="Tydelig vurdering" data-en="Clear assessment" data-ru="Понятная оценка">Tydelig vurdering</strong><p data-no="Bilder og beskrivelse gir et bedre pristilbud." data-en="Photos and a description help us give a more accurate quote." data-ru="Фото и описание помогают точнее определить цену.">Bilder og beskrivelse gir et bedre pristilbud.</p></div></div>
+        <div class="value-row"><b>✓</b><div><strong data-no="Riktig metode" data-en="The right method" data-ru="Правильный метод">Riktig metode</strong><p data-no="Kjemi og prosess tilpasses materialet." data-en="Products and process are adapted to the material." data-ru="Химия и процесс подбираются под материал.">Kjemi og prosess tilpasses materialet.</p></div></div>
+        <div class="value-row"><b>✓</b><div><strong data-no="Ærlig resultat" data-en="Honest expectations" data-ru="Честный результат">Ærlig resultat</strong><p data-no="Vi lover ikke at permanente skader eller misfarging forsvinner." data-en="We do not promise that permanent damage or discolouration will disappear." data-ru="Мы не обещаем удалить постоянные повреждения или выцветание.">Vi lover ikke at permanente skader eller misfarging forsvinner.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow" data-no="Slik fungerer det" data-en="How it works" data-ru="Как это работает">Slik fungerer det</p>
+      <h2 data-no="Fra problem til pristilbud på få minutter" data-en="From problem to quote in just a few minutes" data-ru="От проблемы до предложения цены за несколько минут">Fra problem til pristilbud på få minutter</h2>
+    </div>
+    <div class="process">
+      <div class="step"><div class="step-no">1</div><h3 data-no="Velg tjeneste" data-en="Choose a service" data-ru="Выберите услугу">Velg tjeneste</h3><p class="muted" data-no="Bil, sofa, stol eller madrass." data-en="Car, sofa, chair or mattress." data-ru="Авто, диван, кресло или матрас.">Bil, sofa, stol eller madrass.</p></div>
+      <div class="step"><div class="step-no">2</div><h3 data-no="Beskriv kort" data-en="Describe briefly" data-ru="Кратко опишите">Beskriv kort</h3><p class="muted" data-no="Flekker, lukt, dyrehår eller annet." data-en="Stains, odours, pet hair or something else." data-ru="Пятна, запахи, шерсть или другое.">Flekker, lukt, dyrehår eller annet.</p></div>
+      <div class="step"><div class="step-no">3</div><h3 data-no="Legg til bilder" data-en="Add photos" data-ru="Добавьте фото">Legg til bilder</h3><p class="muted" data-no="Valgfritt, men anbefalt." data-en="Optional, but recommended." data-ru="Необязательно, но рекомендуется.">Valgfritt, men anbefalt.</p></div>
+      <div class="step"><div class="step-no">4</div><h3 data-no="Velg sendemåte" data-en="Choose how to send" data-ru="Выберите отправку">Velg sendemåte</h3><p class="muted">WhatsApp, SMS eller e-post.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="quote" class="section">
+  <div class="wrap quote">
+    <div class="quote-copy">
+      <p class="eyebrow" data-no="Rask forespørsel" data-en="Quick enquiry" data-ru="Быстрая заявка">Rask forespørsel</p>
+      <h2 data-no="Få vurdering uten telefonkø" data-en="Get an assessment without waiting on the phone" data-ru="Получите оценку без долгих звонков">Få vurdering uten telefonkø</h2>
+      <p class="muted" data-no="Skjemaet tar vanligvis under to minutter." data-en="The form usually takes less than two minutes." data-ru="Обычно заполнение занимает меньше двух минут.">Skjemaet tar vanligvis under to minutter.</p>
+      <div class="notice" data-no="Bilder og video kan forhåndsvises her. Ved WhatsApp eller e-post legger kunden dem ved i den åpne samtalen." data-en="Photos and videos can be previewed here. When using WhatsApp or email, attach them in the opened message." data-ru="Фото и видео можно предварительно посмотреть здесь. При отправке через WhatsApp или e-mail клиент добавляет их в открывшееся сообщение.">Bilder og video kan forhåndsvises her. Ved WhatsApp eller e-post legger kunden dem ved i den åpne samtalen.</div>
+    </div>
+    <div class="quote-box">
+      <div class="progress"><span id="progressBar"></span></div>
+      <form id="quoteForm">
+
+
+
+
+
+
+
+
+
+
+
+
+        <div class="form-grid">
+          <label><span data-no="Navn" data-en="Name" data-ru="Имя">Navn</span><input id="name" name="name" required autocomplete="name"></label>
+          <label><span data-no="Telefon" data-en="Phone" data-ru="Телефон">Telefon</span><input id="phone" name="phone" required autocomplete="tel" placeholder="+47 ..."></label>
+        </div>
+        <div class="form-grid">
+          <label><span data-no="Tjeneste" data-en="Service" data-ru="Услуга">Tjeneste</span>
+            <select id="service" name="service" required>
+              <option value="">Velg</option>
+              <option value="Bilinteriør">Bilinteriør</option>
+              <option value="Sofa">Sofa</option>
+              <option value="Stol">Stol</option>
+              <option value="Madrass">Madrass</option>
+              <option value="Annet">Annet</option>
+            </select>
+          </label>
+          <label><span data-no="Sted / område" data-en="Town / area" data-ru="Город / населённый пункт">Sted / område</span>
+            <select id="location" required>
+              <option value="">Velg sted</option>
+              <optgroup label="Kongsberg og nærområdet">
+                <option>Kongsberg</option><option>Skollenborg</option><option>Saggrenda</option>
+                <option>Jondalen</option><option>Meheia</option><option>Heistadmoen</option>
+                <option>Kongsgårdmoen</option><option>Gamlegrendåsen</option><option>Raumyr</option>
+                <option>Wennersborg</option><option>Funkelia</option><option>Moane</option>
+                <option>Hostvet</option><option>Efteløt</option><option>Passebekk</option>
+                <option>Hvittingfoss</option>
+              </optgroup>
+              <optgroup label="Flesberg / Numedal">
+                <option>Svene</option><option>Lampeland</option><option>Flesberg</option>
+                <option>Lyngdal i Numedal</option>
+              </optgroup>
+              <optgroup label="Øvre Eiker">
+                <option>Darbu</option><option>Fiskum</option><option>Vestfossen</option>
+                <option>Ormåsen</option><option>Hokksund</option><option>Skotselv</option>
+              </optgroup>
+              <optgroup label="Notodden-området">
+                <option>Notodden</option><option>Heddal</option><option>Tuven</option>
+                <option>Yli</option><option>Rygi</option>
+              </optgroup>
+              <optgroup label="Sigdal / andre nærområder">
+                <option>Prestfoss</option><option>Simostranda</option>
+                <option>Annet sted innen 40 km</option>
+              </optgroup>
+            </select>
+          </label>
+        </div>
+        <label><span data-no="Gateadresse (valgfritt)" data-en="Street address (optional)" data-ru="Улица и номер (необязательно)">Gateadresse (valgfritt)</span><input id="address" name="address" autocomplete="street-address"></label>
+
+        <div id="carFields" class="conditional-card hidden">
+          <p class="eyebrow" data-no="Om bilen" data-en="About the car" data-ru="Об автомобиле">Om bilen</p>
+          <div class="form-grid">
+            <label><span data-no="Bilmerke" data-en="Car make" data-ru="Марка автомобиля">Bilmerke</span>
+              <select id="carMake">
+                <option value="">Velg merke</option>
+                <option>Audi</option><option>BMW</option><option>Citroën</option><option>Ford</option>
+                <option>Honda</option><option>Hyundai</option><option>Kia</option><option>Mazda</option>
+                <option>Mercedes-Benz</option><option>Mitsubishi</option><option>Nissan</option><option>Opel</option>
+                <option>Peugeot</option><option>Polestar</option><option>Renault</option><option>Škoda</option>
+                <option>Subaru</option><option>Suzuki</option><option>Tesla</option><option>Toyota</option>
+                <option>Volkswagen</option><option>Volvo</option><option>Annet merke</option>
+              </select>
+            </label>
+            <label><span data-no="Modell" data-en="Model" data-ru="Модель">Modell</span><input id="carModel" placeholder="f.eks. Golf, Model Y, XC60"></label>
+          </div>
+          <div class="form-grid">
+            <label><span data-no="Årsmodell" data-en="Model year" data-ru="Год выпуска">Årsmodell</span><select id="carYear"><option value="">Velg år</option></select></label>
+            <label><span data-no="Biltype" data-en="Vehicle type" data-ru="Тип автомобиля">Biltype</span>
+              <select id="carType">
+                <option value="">Velg type</option><option>Liten bil</option><option>Sedan</option>
+                <option>Stasjonsvogn</option><option>SUV</option><option>Varebil</option>
+                <option>7-seter</option><option>Annet</option>
+              </select>
+            </label>
+          </div>
+          <fieldset class="cleaning-options">
+            <legend data-no="Hva vil du ha renset?" data-en="What would you like cleaned?" data-ru="Что нужно почистить?">Hva vil du ha renset?</legend>
+            <label><input type="checkbox" name="cleaning" value="Hele interiøret"> <span data-no="Hele interiøret" data-en="Entire interior" data-ru="Весь салон">Hele interiøret</span></label>
+            <label><input type="checkbox" name="cleaning" value="Seter"> <span data-no="Seter" data-en="Seats" data-ru="Сиденья">Seter</span></label>
+            <label><input type="checkbox" name="cleaning" value="Gulv og tepper"> <span data-no="Gulv og tepper" data-en="Floor and carpets" data-ru="Пол и ковры">Gulv og tepper</span></label>
+            <label><input type="checkbox" name="cleaning" value="Bagasjerom"> <span data-no="Bagasjerom" data-en="Luggage compartment" data-ru="Багажник">Bagasjerom</span></label>
+            <label><input type="checkbox" name="cleaning" value="Tak"> <span data-no="Tak" data-en="Headliner" data-ru="Потолок">Tak</span></label>
+            <label><input type="checkbox" name="cleaning" value="Dører og dashbord"> <span data-no="Dører og dashbord" data-en="Doors and dashboard" data-ru="Двери и панель">Dører og dashbord</span></label>
+            <label><input type="checkbox" name="cleaning" value="Barnesete"> <span data-no="Barnesete" data-en="Child seat" data-ru="Детское кресло">Barnesete</span></label>
+            <label><input type="checkbox" name="cleaning" value="Dyrehår"> <span data-no="Dyrehår" data-en="Pet hair" data-ru="Шерсть животных">Dyrehår</span></label>
+            <label><input type="checkbox" name="cleaning" value="Luktbehandling"> <span data-no="Luktbehandling" data-en="Odour treatment" data-ru="Удаление запаха">Luktbehandling</span></label>
+            <label><input type="checkbox" name="cleaning" value="Enkelt område / flekk"> <span data-no="Enkelt område / flekk" data-en="Single area / stain" data-ru="Отдельное место / пятно">Enkelt område / flekk</span></label>
+          </fieldset>
+        </div>
+
+        <div id="furnitureFields" class="conditional-card hidden">
+          <p class="eyebrow" data-no="Om møbelet" data-en="About the furniture" data-ru="О мебели">Om møbelet</p>
+          <div class="form-grid">
+            <label><span data-no="Antall / størrelse" data-en="Quantity / size" data-ru="Количество / размер">Antall / størrelse</span><input id="furnitureSize" placeholder="f.eks. 3-seters sofa"></label>
+            <label><span data-no="Materiale (hvis kjent)" data-en="Material (if known)" data-ru="Материал (если известен)">Materiale (hvis kjent)</span><input id="material" placeholder="stoff, mikrofiber..."></label>
+          </div>
+          <fieldset class="cleaning-options">
+            <legend data-no="Hva er problemet?" data-en="What is the problem?" data-ru="Какая проблема?">Hva er problemet?</legend>
+            <label><input type="checkbox" name="problem" value="Generell smuss"> <span data-no="Generell smuss" data-en="General dirt" data-ru="Общее загрязнение">Generell smuss</span></label>
+            <label><input type="checkbox" name="problem" value="Flekker"> <span data-no="Flekker" data-en="Stains" data-ru="Пятна">Flekker</span></label>
+            <label><input type="checkbox" name="problem" value="Lukt"> <span data-no="Lukt" data-en="Odour" data-ru="Запах">Lukt</span></label>
+            <label><input type="checkbox" name="problem" value="Dyrehår"> <span data-no="Dyrehår" data-en="Pet hair" data-ru="Шерсть животных">Dyrehår</span></label>
+          </fieldset>
+        </div>
+        <label><span data-no="Kort beskrivelse" data-en="Short description" data-ru="Краткое описание">Kort beskrivelse</span><textarea id="details" name="problem" rows="5" required placeholder="Flekker, lukt, dyrehår, størrelse..."></textarea></label>
+        <label><span data-no="Bilder/video (valgfritt)" data-en="Photos/video (optional)" data-ru="Фото/видео (необязательно)">Bilder/video (valgfritt)</span>
+          <div class="upload-box">
+            <input id="media" name="photos" type="file" accept="image/*,video/*" multiple>
+<div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:12px">
+  <label class="btn btn-dark" style="display:inline-flex;margin:0;cursor:pointer">
+    <span data-no="Ta bilde nå" data-en="Take a photo now" data-ru="Сделать фото сейчас">Ta bilde nå</span>
+    <input id="cameraPhoto" type="file" accept="image/*" capture="environment" hidden>
+  </label>
+  <label class="btn btn-dark" style="display:inline-flex;margin:0;cursor:pointer">
+    <span data-no="Ta kort video" data-en="Record a short video" data-ru="Снять короткое видео">Ta kort video</span>
+    <input id="cameraVideo" type="file" accept="video/*" capture="environment" hidden>
+  </label>
+</div>
+            <p class="muted" data-no="Velg opptil 6 filer for forhåndsvisning" data-en="Choose up to 6 files for preview" data-ru="Выберите до 6 файлов для предварительного просмотра">Velg opptil 6 filer for forhåndsvisning</p>
+            <div id="previewList" class="preview-list"></div>
+          </div>
+        </label>
+        <label style="display:flex;grid-template-columns:auto 1fr;gap:10px;align-items:start;font-weight:500">
+          <input id="consent" type="checkbox" required style="width:auto;margin-top:3px">
+          <span class="muted" data-no="Jeg godtar at opplysningene brukes for å svare på forespørselen." data-en="I agree that my information may be used to answer this enquiry." data-ru="Я согласен, что данные используются для ответа на заявку.">Jeg godtar at opplysningene brukes for å svare på forespørselen.</span>
+        </label>
+        <button class="btn btn-primary wide" type="submit" data-no="Fortsett" data-en="Continue" data-ru="Продолжить">Fortsett</button>
+        <p id="formStatus" class="muted" style="text-align:center;min-height:24px"></p>
+<div class="form-meta">
+  <span id="draftStatus" data-no="Utkast lagres automatisk" data-en="Draft saved automatically" data-ru="Черновик сохраняется автоматически">Utkast lagres automatisk</span>
+  <span id="networkStatus" aria-live="polite"></span>
+  <span data-no="Ingen sporing eller reklame-cookies" data-en="No tracking or advertising cookies" data-ru="Без отслеживания и рекламных cookies">Ingen sporing eller reklame-cookies</span>
+</div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section id="faq" class="section">
+  <div class="wrap">
+    <div class="section-head"><p class="eyebrow">FAQ</p><h2 data-no="Spørsmål før bestilling" data-en="Questions before booking" data-ru="Вопросы перед заказом">Spørsmål før bestilling</h2></div>
+    <div class="faq">
+      <details><summary data-no="Kan alle flekker fjernes?" data-en="Can all stains be removed?" data-ru="Можно удалить все пятна?">Kan alle flekker fjernes?</summary><p data-no="Ikke alltid. Gamle flekker, misfarging og materialskader kan være permanente." data-en="Not always. Old stains, discolouration and material damage may be permanent." data-ru="Не всегда. Старые пятна, выцветание и повреждения материала могут быть постоянными.">Ikke alltid. Gamle flekker, misfarging og materialskader kan være permanente.</p></details>
+      <details><summary data-no="Hvor lang tid tar arbeidet?" data-en="How long does the work take?" data-ru="Сколько времени занимает работа?">Hvor lang tid tar arbeidet?</summary><p data-no="Det avhenger av størrelse, materiale og smussgrad. Tid avtales etter vurdering." data-en="It depends on size, material and level of dirt. The time is agreed after assessment." data-ru="Зависит от размера, материала и загрязнения. Время согласуется после оценки.">Det avhenger av størrelse, materiale og smussgrad. Tid avtales etter vurdering.</p></details>
+      <details><summary data-no="Blir alt tørt med en gang?" data-en="Will everything be dry immediately?" data-ru="Всё будет сразу сухим?">Blir alt tørt med en gang?</summary><p data-no="Nei. Tørketiden varierer etter materiale, temperatur og ventilasjon." data-en="No. Drying time varies depending on material, temperature and ventilation." data-ru="Нет. Время высыхания зависит от материала, температуры и вентиляции.">Nei. Tørketiden varierer etter materiale, temperatur og ventilasjon.</p></details>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="section">
+  <div class="wrap contact">
+    <div class="contact-panel">
+      <p class="eyebrow" data-no="Kontakt" data-en="Contact" data-ru="Контакты">Kontakt</p>
+      <h2>SIR Rens & Pleie</h2>
+      <p class="muted" data-no="Kongsberg og nærområdet" data-en="Kongsberg and surrounding areas" data-ru="Конгсберг и окрестности">Kongsberg og nærområdet</p>
+      <div class="contact-links">
+        <a class="contact-link" href="tel:+4793953581"><span>+47 939 53 581</span><strong>Ring</strong></a>
+        <a class="contact-link" href="https://wa.me/4793953581"><span>WhatsApp</span><strong>Åpne</strong></a>
+        <a class="contact-link" href="mailto:sirrenspleie@gmail.com"><span>sirrenspleie@gmail.com</span><strong>E-post</strong></a>
+      </div>
+    </div>
+    <div class="contact-panel google-review">
+      <p class="eyebrow">Google</p>
+      <h2 data-no="Fornøyd med arbeidet?" data-en="Happy with the result?" data-ru="Довольны работой?">Fornøyd med arbeidet?</h2>
+      <p class="muted" data-no="En kort anmeldelse hjelper en lokal bedrift." data-en="A short review helps a local business." data-ru="Короткий отзыв помогает местному бизнесу.">En kort anmeldelse hjelper en lokal bedrift.</p>
+      <div class="row-actions" style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px"><button id="shareSite" class="btn btn-dark" type="button" data-no="Del siden" data-en="Share site" data-ru="Поделиться сайтом">Del siden</button><button id="installApp" class="btn btn-dark hidden" type="button" data-no="Installer app" data-en="Install app" data-ru="Установить приложение">Installer app</button></div><a class="btn btn-primary" href="https://g.page/r/CZd1G_ODAYcOEBM/review" target="_blank" rel="noopener" data-no="Skriv en anmeldelse" data-en="Write a review" data-ru="Оставить отзыв">Skriv en anmeldelse</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<main id="adminView">
+  <div class="wrap">
+    <div id="loginCard" class="card">
+      <p class="eyebrow">Admin</p><h2>Вход</h2><p class="muted">PIN: 1234</p>
+      <label>PIN<input id="pin" type="password" inputmode="numeric" maxlength="8"></label>
+      <button id="loginBtn" class="btn btn-primary wide">Открыть</button><p id="loginStatus" class="muted"></p>
+    </div>
+    <section id="panel" class="hidden">
+      <div class="admin-top"><div><p class="eyebrow">SIR Rens & Pleie</p><h2>Заказы</h2></div><a class="btn btn-dark" href="./">На сайт</a></div>
+      <div class="card">
+        <h3>Добавить из WhatsApp</h3>
+        <label>Вставьте текст заявки<textarea id="pasteOrder" rows="8"></textarea></label>
+        <button id="parseBtn" class="btn btn-primary wide">Распознать и добавить</button><p id="parseStatus" class="muted"></p>
+      </div>
+      <div id="orders" class="orders" style="margin-top:18px"></div>
+    </section>
+  </div>
+</main>
+
+<footer id="siteFooter"><div class="wrap">© <span id="year"></span> SIR Rens & Pleie · Kongsberg</div></footer>
+
+<div class="mobile-bar">
+  <a class="btn btn-dark" href="tel:+4793953581" data-no="Ring" data-en="Call" data-ru="Позвонить">Ring</a>
+  <a class="btn btn-primary" href="#quote" data-no="Bestill" data-en="Book" data-ru="Заказать">Bestill</a>
+</div>
+
+
+<div id="channelModal" class="modal hidden">
+  <div class="modal-card">
+    <button id="closeModal" class="modal-close" aria-label="Lukk">×</button>
+    <p class="eyebrow" data-no="Velg sendemåte" data-en="Choose how to send" data-ru="Выберите отправку">Velg sendemåte</p>
+    <h3 data-no="Opplysningene er klare" data-en="Your information is ready" data-ru="Данные готовы">Opplysningene er klare</h3>
+    <p class="muted" data-no="Velg én knapp. Husk å legge ved valgte bilder/video i WhatsApp eller e-post." data-en="Choose one option. Remember to attach the selected photos/videos in WhatsApp or email." data-ru="Выберите одну кнопку. Не забудьте приложить выбранные фото/видео в WhatsApp или e-mail.">Velg én knapp. Husk å legge ved valgte bilder/video i WhatsApp eller e-post.</p>
+    <div class="channel-grid">
+      <button id="sendWhatsApp" class="channel"><span style="font-size:28px">💬</span><strong>WhatsApp</strong></button>
+      <button id="sendSms" class="channel"><span style="font-size:28px">✉️</span><strong>SMS</strong></button>
+      <button id="sendEmail" class="channel"><span style="font-size:28px">📧</span><strong>E-post</strong></button>
+    </div>
+  </div>
+</div>
+
+<script>
+(() => {
+const REVIEW_URL="https://g.page/r/CZd1G_ODAYcOEBM/review";
+const BUSINESS_PHONE="+4793953581";
+const BUSINESS_WHATSAPP="4793953581";
+const STORAGE="sir_ultra_orders_v1";
+const PIN="1234";
+const $=s=>document.querySelector(s);
+let lang=localStorage.getItem("sir_lang")||"no";
+let pendingOrder=null;
+let selectedFiles=[];
+
+
+const optionTranslations={
+  "Velg":"Choose","Velg sted":"Choose location","Velg merke":"Choose make",
+  "Velg år":"Choose year","Velg type":"Choose type","Annet":"Other",
+  "Annet merke":"Other make","Annet sted innen 40 km":"Other location within 40 km",
+  "Liten bil":"Small car","Sedan":"Saloon","Stasjonsvogn":"Estate car",
+  "Varebil":"Van","7-seter":"7-seater"
+};
+function translateOptions(){
+  document.querySelectorAll("option").forEach(o=>{
+    if(!o.dataset.noOption)o.dataset.noOption=o.textContent;
+    const no=o.dataset.noOption;
+    if(lang==="en"&&optionTranslations[no])o.textContent=optionTranslations[no];
+    else if(lang==="ru"){
+      const ru={"Velg":"Выберите","Velg sted":"Выберите населённый пункт","Velg merke":"Выберите марку","Velg år":"Выберите год","Velg type":"Выберите тип","Annet":"Другое","Annet merke":"Другая марка","Annet sted innen 40 km":"Другое место в радиусе 40 км","Liten bil":"Маленький автомобиль","Sedan":"Седан","Stasjonsvogn":"Универсал","Varebil":"Фургон","7-seter":"7 мест"}[no];
+      o.textContent=ru||no;
+    } else o.textContent=no;
+  });
+}
+
+function applyLang(){
+  document.documentElement.lang=lang;
+  document.querySelectorAll("[data-no][data-en][data-ru]").forEach(el=>el.innerHTML=el.dataset[lang]);
+  document.querySelectorAll("[data-lang]").forEach(b=>b.classList.toggle("active",b.dataset.lang===lang));
+  localStorage.setItem("sir_lang",lang);translateOptions();
+}
+document.querySelectorAll("[data-lang]").forEach(b=>b.onclick=()=>{lang=b.dataset.lang;applyLang()});
+applyLang();
+$("#year").textContent=new Date().getFullYear();
+
+const carYears=$("#carYear");
+for(let y=new Date().getFullYear()+1;y>=1980;y--){
+  const option=document.createElement("option");
+  option.value=String(y); option.textContent=String(y); carYears.appendChild(option);
+}
+function updateServiceFields(){
+  const service=$("#service").value;
+  $("#carFields").classList.toggle("hidden",service!=="Bilinteriør");
+  $("#furnitureFields").classList.toggle("hidden",!["Sofa","Stol","Madrass"].includes(service));
+  ["carMake","carModel","carYear"].forEach(id=>{const el=$("#"+id); if(el) el.required=service==="Bilinteriør"});
+}
+$("#service").addEventListener("change",updateServiceFields);
+updateServiceFields();
+
+function openServiceOrder(card){
+  const service=card.dataset.service||"";
+  $("#service").value=service;
+  updateServiceFields();
+
+  document.querySelectorAll(".service-select").forEach(el=>el.classList.remove("selected"));
+  card.classList.add("selected");
+
+  if(card.dataset.cleaning){
+    const values=card.dataset.cleaning.split(",");
+    document.querySelectorAll('input[name="cleaning"]').forEach(box=>{
+      box.checked=values.includes(box.value);
+    });
+  }
+
+  saveDraft();
+  updateProgress();
+  document.querySelector("#quote").scrollIntoView({behavior:"smooth",block:"start"});
+
+  setTimeout(()=>{
+    if(service==="Bilinteriør") $("#carMake")?.focus();
+    else if(["Sofa","Stol","Madrass"].includes(service)) $("#furnitureSize")?.focus();
+    else $("#details")?.focus();
+  },550);
+}
+document.querySelectorAll(".service-select").forEach(card=>{
+  card.addEventListener("click",()=>openServiceOrder(card));
+  card.addEventListener("keydown",e=>{
+    if(e.key==="Enter"||e.key===" "){e.preventDefault();openServiceOrder(card)}
+  });
+});
+
+function checkedValues(name){
+  return [...document.querySelectorAll(`input[name="${name}"]:checked`)].map(item=>item.value);
+}
+
+
+const cleanPhone=v=>{let p=String(v||"").replace(/[^\d+]/g,"");if(p.startsWith("00"))p="+"+p.slice(2);if(!p.startsWith("+"))p=p.startsWith("47")?"+"+p:"+47"+p;return p};
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const getOrders=()=>{try{return JSON.parse(localStorage.getItem(STORAGE)||"[]")}catch{return[]}};
+const saveOrders=o=>localStorage.setItem(STORAGE,JSON.stringify(o));
+const nowId=()=> "SIR-"+Date.now().toString().slice(-7);
+
+function updateProgress(){
+  const ids=["name","phone","service","details"];let done=0;
+  ids.forEach(id=>{if($("#"+id).value.trim())done++});
+  $("#progressBar").style.width=(done/ids.length*100)+"%";
+}
+["name","phone","service","details"].forEach(id=>$("#"+id).addEventListener("input",updateProgress));
+
+$("#media").addEventListener("change",e=>{
+  selectedFiles=[...e.target.files].slice(0,6);
+  renderPreviews();
+});
+function renderPreviews(){
+  const box=$("#previewList");box.innerHTML="";
+  selectedFiles.forEach((file,i)=>{
+    const url=URL.createObjectURL(file);
+    const el=document.createElement("div");el.className="preview";
+    el.innerHTML=file.type.startsWith("video/")?`<video src="${url}" muted></video>`:`<img src="${url}" alt="">`;
+    const b=document.createElement("button");b.type="button";b.textContent="×";b.onclick=()=>{selectedFiles.splice(i,1);renderPreviews()};
+    el.appendChild(b);box.appendChild(el);
+  });
+}
+function buildMessage(o){
+  return `Ny forespørsel – SIR Rens & Pleie
+\nOrdre: ${o.id}
+\nNavn: ${o.name}
+\nTelefon: ${o.phone}
+\nSted: ${o.location}
+\nAdresse: ${o.address||"Ikke oppgitt"}
+\nTjeneste: ${o.service}
+${o.service==="Bilinteriør"?`\nBil: ${o.carMake} ${o.carModel} (${o.carYear})\nBiltype: ${o.carType||"Ikke oppgitt"}\nØnsket rens: ${o.cleaning.join(", ")||"Ikke valgt"}`:""}
+${["Sofa","Stol","Madrass"].includes(o.service)?`\nStørrelse/antall: ${o.furnitureSize||"Ikke oppgitt"}\nMateriale: ${o.material||"Ikke oppgitt"}\nProblem: ${o.problems.join(", ")||"Ikke valgt"}`:""}
+\nBeskrivelse: ${o.details}
+\nValgte filer: ${selectedFiles.length}`;
+}
+$("#quoteForm").addEventListener("submit",async e=>{
+  e.preventDefault();
+  if(!e.target.reportValidity()) return;
+
+  const submitBtn=e.submitter;
+  submitBtn?.classList.add("sending");
+  $("#formStatus").textContent=lang==="ru"?"Отправляем заказ…":lang==="en"?"Sending order…":"Sender bestillingen…";
+
+  const orderNumber=nowId();
+  const service=$("#service").value;
+  const location=$("#location")?.value||"";
+  const address=$("#address").value.trim();
+  const carMake=$("#carMake")?.value||"";
+  const carModel=$("#carModel")?.value.trim()||"";
+  const carYear=$("#carYear")?.value||"";
+  const carType=$("#carType")?.value||"";
+  const cleaning=checkedValues("cleaning");
+  const furnitureSize=$("#furnitureSize")?.value.trim()||"";
+  const material=$("#material")?.value.trim()||"";
+  const problems=checkedValues("problem");
+  const details=$("#details").value.trim();
+
+  const objectType=service==="Bilinteriør"
+    ? `${carMake} ${carModel} ${carYear} ${carType}`.trim()
+    : `${service} ${furnitureSize} ${material}`.trim();
+
+  const problem=[
+    details,
+    cleaning.length?`Ønsket rens: ${cleaning.join(", ")}`:"",
+    problems.length?`Problem: ${problems.join(", ")}`:""
+  ].filter(Boolean).join("\n");
+
+  try{
+    const db=supabase.createClient(window.SIR_DB.url,window.SIR_DB.key);
+    const {data,error}=await db.rpc("create_public_order",{
+      p_order_number:orderNumber,
+      p_customer_name:$("#name").value.trim(),
+      p_phone:cleanPhone($("#phone").value),
+      p_service:service,
+      p_object_type:objectType,
+      p_problem:problem,
+      p_need_visit:true,
+      p_address:[location,address].filter(Boolean).join(", "),
+      p_estimated_price:"Avtales etter vurdering"
+    });
+    if(error) throw error;
+
+    localStorage.removeItem(draftKey);
+    e.target.reset();
+    selectedFiles=[];
+    renderPreviews();
+    updateServiceFields();
+    updateProgress();
+
+    $("#formStatus").innerHTML=lang==="ru"
+      ?'<span class="success-box">Заказ отправлен. Мы свяжемся с вами.</span>'
+      :lang==="en"
+      ?'<span class="success-box">Order sent. We will contact you.</span>'
+      :'<span class="success-box">Bestillingen er sendt. Vi kontakter deg.</span>';
+  }catch(error){
+    console.error(error);
+    $("#formStatus").textContent=lang==="ru"
+      ?"Не удалось отправить заказ. Попробуйте ещё раз."
+      :lang==="en"
+      ?"The order could not be sent. Please try again."
+      :"Bestillingen kunne ikke sendes. Prøv igjen.";
+  }finally{
+    submitBtn?.classList.remove("sending");
+  }
+});
+$("#closeModal").onclick=()=>$("#channelModal").classList.add("hidden");
+$("#channelModal").addEventListener("click",e=>{if(e.target===$("#channelModal"))$("#channelModal").classList.add("hidden")});
+$("#sendWhatsApp").onclick=()=>{if(pendingOrder){localStorage.removeItem(draftKey);location.href=`https://wa.me/${BUSINESS_WHATSAPP}?text=${encodeURIComponent(buildMessage(pendingOrder))}`}};
+$("#sendSms").onclick=()=>{if(!pendingOrder)return;localStorage.removeItem(draftKey);const sep=/iPhone|iPad|iPod/i.test(navigator.userAgent)?"&":"?";location.href=`sms:${BUSINESS_PHONE}${sep}body=${encodeURIComponent(buildMessage(pendingOrder))}`};
+$("#sendEmail").onclick=()=>{if(!pendingOrder)return;localStorage.removeItem(draftKey);const subject=`Ny forespørsel ${pendingOrder.id} – SIR Rens & Pleie`;location.href=`mailto:sirrenspleie@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(buildMessage(pendingOrder))}`};
+
+// Progressive enhancement: installable PWA, offline mode, share, autosave, reveal animations.
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+}
+
+let deferredInstall;
+window.addEventListener("beforeinstallprompt", e => {
+  e.preventDefault();
+  deferredInstall = e;
+  const b = $("#installApp");
+  if (b) b.classList.remove("hidden");
+});
+$("#installApp")?.addEventListener("click", async () => {
+  if (!deferredInstall) return;
+  deferredInstall.prompt();
+  await deferredInstall.userChoice;
+  deferredInstall = null;
+  $("#installApp").classList.add("hidden");
+});
+
+$("#shareSite")?.addEventListener("click", async () => {
+  const data = {title:"SIR Rens & Pleie", text:"Mobil bilrens og møbelrens i Kongsberg.", url:location.href.split("?")[0]};
+  try {
+    if (navigator.share) await navigator.share(data);
+    else { await navigator.clipboard.writeText(data.url); alert(lang==="ru"?"Ссылка скопирована":lang==="en"?"Link copied":"Lenken er kopiert"); }
+  } catch {}
+});
+
+const draftKey = "sir_quote_draft_v1";
+const draftFields = ["name","phone","service","location","address","carMake","carModel","carYear","carType","furnitureSize","material","details"];
+function saveDraft(){
+  const d={}; draftFields.forEach(id=>d[id]=$("#"+id)?.value||"");
+  localStorage.setItem(draftKey, JSON.stringify(d));
+}
+function restoreDraft(){
+  try {
+    const d=JSON.parse(localStorage.getItem(draftKey)||"{}");
+    draftFields.forEach(id=>{if($("#"+id)&&d[id])$("#"+id).value=d[id]});
+    updateProgress();
+  } catch {}
+}
+draftFields.forEach(id=>$("#"+id)?.addEventListener("input",saveDraft));
+restoreDraft();
+
+function updateNetwork(){
+  const s=$("#networkStatus"); if(!s) return;
+  s.textContent=navigator.onLine?(lang==="ru"?"Онлайн":lang==="en"?"Online":"På nett"):(lang==="ru"?"Офлайн — форма сохранена":lang==="en"?"Offline — form saved":"Frakoblet – skjemaet er lagret");
+}
+window.addEventListener("online",updateNetwork);window.addEventListener("offline",updateNetwork);updateNetwork();
+
+function addCameraFiles(input){
+  input?.addEventListener("change",e=>{
+    selectedFiles=[...selectedFiles,...e.target.files].slice(0,6);
+    renderPreviews();
+  });
+}
+addCameraFiles($("#cameraPhoto"));addCameraFiles($("#cameraVideo"));
+
+const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add("in")}),{threshold:.12});
+document.querySelectorAll(".card,.step,.value-panel,.contact-panel,.quote-box,.section-head").forEach(el=>{el.classList.add("reveal");observer.observe(el)});
+
+})();
+</script>
+</body>
+</html>
